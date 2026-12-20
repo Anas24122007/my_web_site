@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offres Premium – Villas et maisons d'hôtes – Dar Location</title>
+  <meta name="description" content="Villas et maisons d'hôtes premium à louer chez Dar Location. Photos, descriptions détaillées et prix négociable.">
+
+  <!-- Bootstrap 5 + Bootstrap Icons + polices : fichiers locaux -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/fonts.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0b2545;
+      --navy-2: #1d4575;
+      --gold: #b08430;
+      --gold-light: #d4a84f;
+      --gris: #f4f5f7;
+      --champagne: #f7f4ed;
+      --texte: #2a2f36;
+      --bordure: #d9dde3;
+    }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { font-family: "Inter", system-ui, sans-serif; color: var(--texte); line-height: 1.65; }
+    h1, h2, h3, h4, .card-title { font-family: "Playfair Display", Georgia, serif; color: var(--navy); }
+    section { scroll-margin-top: 130px; }
+    main section.py-5 { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    /* Header */
+    .site-header { background: #fff; box-shadow: 0 2px 12px rgba(11, 37, 69, .12); }
+    .topbar { background: var(--navy); color: #d7dde6; font-size: .85rem; padding: .4rem 0; }
+    .topbar a { color: #d7dde6; text-decoration: none; }
+    .topbar a:hover { color: var(--gold); }
+    .topbar-social a { margin-left: 1rem; font-size: 1rem; }
+    .logo {
+      width: 64px; height: 64px; flex: none; border-radius: 50%;
+      background: var(--navy); color: #fff; font-size: 1.9rem; border: 3px solid var(--gold);
+      display: grid; place-items: center;
+    }
+    .logo-sm { width: 42px; height: 42px; font-size: 1.35rem; border-width: 2px; }
+    .logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .navbar-brand { margin: 0; }
+    .agency-title {
+      display: block; margin: 0; font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700; line-height: 1.05; font-size: clamp(1.7rem, 4.2vw, 2.7rem); color: var(--navy);
+    }
+    .agency-tagline { color: #5b6672; font-size: .9rem; margin-top: .25rem; }
+    .site-header .nav-link { color: var(--navy); font-weight: 500; padding: .6rem 1rem; border-bottom: 2px solid transparent; }
+    .site-header .nav-link:hover, .site-header .nav-link:focus, .site-header .nav-link.active {
+      color: var(--gold); border-bottom-color: var(--gold);
+    }
+
+    /* Bouton menu burger (visible sur mobile et ordinateur) */
+    .btn-burger {
+      width: 44px; height: 44px; padding: 0; flex: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #fff; border: 2px solid var(--navy); border-radius: 3px; cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .btn-burger:hover, .btn-burger:focus-visible { background: var(--navy); border-color: var(--gold); }
+    .burger-lines { width: 22px; height: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .burger-lines span { display: block; width: 100%; height: 2.5px; background: var(--navy); border-radius: 2px; transition: background-color .2s ease; }
+    .btn-burger:hover .burger-lines span, .btn-burger:focus-visible .burger-lines span { background: var(--gold-light); }
+
+    /* Panneau latéral du menu burger (Offcanvas) */
+    .menu-burger-panel { --bs-offcanvas-width: 320px; border-left: 3px solid var(--gold); }
+    .menu-burger-panel .offcanvas-header { background: var(--navy); border-bottom: 3px solid var(--gold); padding: 1.1rem 1.25rem; }
+    .menu-burger-panel .offcanvas-body { padding: 1.5rem 1.25rem; }
+    .menu-burger-label { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #5b6672; }
+    .menu-burger-links { display: flex; flex-direction: column; gap: .75rem; }
+    .menu-burger-link {
+      display: flex; align-items: center; gap: .85rem; padding: .95rem 1rem;
+      border: 1px solid var(--bordure); border-left: 4px solid var(--navy); border-radius: 3px;
+      background: #fff; color: var(--navy); text-decoration: none;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .menu-burger-link:hover, .menu-burger-link:focus-visible {
+      transform: translateX(3px); border-color: var(--gold); box-shadow: 0 4px 12px rgba(11, 37, 69, .08); color: var(--navy);
+    }
+    .menu-burger-link.active { background: var(--gris); border-left-color: var(--gold); }
+    .menu-link-icon {
+      width: 38px; height: 38px; flex: none; border-radius: 50%;
+      background: rgba(11, 37, 69, .08); color: var(--navy);
+      display: grid; place-items: center; font-size: 1.1rem;
+    }
+    .menu-link-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .menu-link-text small { color: #5b6672; font-size: .8rem; }
+    .menu-burger-link-premium {
+      background: linear-gradient(135deg, #0b2545 0%, #163a66 100%);
+      border-color: var(--gold-light); border-left: 4px solid var(--gold-light); color: #f0d08a;
+    }
+    .menu-burger-link-premium:hover, .menu-burger-link-premium:focus-visible {
+      color: #f7dfa7; border-color: var(--gold-light); box-shadow: 0 6px 16px rgba(176, 132, 48, .28);
+    }
+    .menu-burger-link-premium.active {
+      background: linear-gradient(135deg, #0b2545 0%, #1d4575 100%);
+      box-shadow: 0 0 0 2px var(--gold-light);
+    }
+    .menu-burger-link-premium .menu-link-icon { background: rgba(212, 168, 79, .2); color: var(--gold-light); }
+    .menu-burger-link-premium .menu-link-text small { color: #d7dde6; }
+
+    /* En-tête de catégorie */
+    .category-hero {
+      background: var(--gris);
+      border-bottom: 3px solid var(--gold);
+      padding: 3.25rem 0 2.75rem;
+    }
+    .category-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700; margin-bottom: .75rem; }
+    .category-hero h1::after { content: ""; display: block; width: 60px; height: 3px; background: var(--gold); margin-top: .75rem; }
+    .category-back { color: var(--navy); text-decoration: none; font-weight: 500; font-size: .92rem; display: inline-flex; align-items: center; gap: .4rem; }
+    .category-back:hover { color: var(--gold); }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .35rem;
+      background: var(--navy); color: #fff; font-size: .82rem; font-weight: 600;
+      padding: .42rem .85rem; border-radius: 2px; letter-spacing: .03em; text-transform: uppercase;
+    }
+
+    /* En-tête spécifique Premium */
+    .category-hero-premium {
+      background: linear-gradient(160deg, #0b2545 0%, #163a66 100%);
+      border-bottom: 4px solid var(--gold-light);
+      color: #e6ecf5;
+    }
+    .category-hero-premium h1 { color: #f0d08a; }
+    .category-hero-premium h1::after { background: var(--gold-light); }
+    .category-hero-premium .hero-lead { color: #d7dde6; }
+    .category-hero-premium .category-back { color: #f0d08a; }
+    .category-hero-premium .category-back:hover { color: #fff; }
+    .category-hero-premium .hero-badge { background: var(--gold-light); color: var(--navy); font-weight: 700; }
+
+    /* Sections & boutons */
+    .bg-chaux { background: var(--gris); }
+    .bg-champagne { background: var(--champagne); }
+    .section-title { font-weight: 700; color: var(--navy); }
+    .section-title::after { content: ""; display: block; width: 56px; height: 3px; background: var(--gold); margin-top: .8rem; }
+    .section-title.text-center::after { margin-left: auto; margin-right: auto; }
+
+    .btn-bleu { background: var(--navy); border-color: var(--navy); color: #fff; border-radius: 2px; font-weight: 500; }
+    .btn-bleu:hover, .btn-bleu:focus { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+    .btn-gold { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); border-radius: 2px; font-weight: 600; }
+    .btn-gold:hover, .btn-gold:focus { background: #e2b963; border-color: #e2b963; color: var(--navy); }
+    .btn-outline-navy { background: #fff; border: 1.5px solid var(--navy); color: var(--navy); border-radius: 2px; font-weight: 500; padding: .45rem 1rem; }
+    .btn-outline-navy:hover, .btn-outline-navy.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn-outline-premium { background: transparent; border: 1.5px solid var(--gold); color: var(--navy); border-radius: 2px; font-weight: 600; padding: .45rem 1rem; }
+    .btn-outline-premium:hover, .btn-outline-premium.active { background: var(--navy); border-color: var(--gold-light); color: #f0d08a; }
+    .btn-facebook, .btn-instagram { border-radius: 2px; font-weight: 500; }
+    .btn-facebook { background: #1877f2; color: #fff; }
+    .btn-instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #fff; border: 0; }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      border: 0;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .btn-whatsapp:hover, .btn-whatsapp:focus {
+      background: #1ebe5b;
+      color: #fff;
+    }
+
+    /* Optionnel : bouton flottant en bas à droite */
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+      z-index: 1030;
+      text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+    .whatsapp-float:hover {
+      background: #1ebe5b;
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .btn-facebook:hover,
+    .btn-facebook:focus,
+    .btn-facebook:active {
+      background-color: #166fe5;
+      color: #fff;
+      filter: brightness(.95);
+    }
+
+    .btn-instagram:hover,
+    .btn-instagram:focus,
+    .btn-instagram:active {
+      color: #fff;
+      filter: brightness(.9);
+    }
+    .tel-link { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 1.15rem; }
+    .tel-link:hover { text-decoration: underline; }
+    #contact .text-primary { color: var(--gold) !important; }
+    @media (min-width: 768px) {
+      #contact .col-md-6 + .col-md-6 { border-left: 1px solid #cfd5dd; padding-left: 3rem; }
+    }
+
+    /* Cartes des offres (style standard) */
+    .maison-card {
+      border: 1px solid var(--bordure);
+      border-top: 3px solid var(--gold);
+      border-radius: 3px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(11, 37, 69, .06);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .maison-card:hover { transform: translateY(-4px); box-shadow: 0 8px 22px rgba(11, 37, 69, .12); }
+    .maison-card img { height: 225px; object-fit: cover; }
+    .maison-card.card-studio img { height: 260px; }
+    .maison-card .card-body { padding: 1.45rem; }
+    .badge-type {
+      position: absolute; top: 0; left: 0; background: var(--navy); color: #fff;
+      font-weight: 500; border-radius: 0 0 3px 0; padding: .5rem .85rem;
+    }
+    .offer-location { font-size: .88rem; color: #5b6672; display: flex; align-items: center; gap: .35rem; }
+    .offer-location i { color: var(--gold); }
+    .offer-features { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .offer-chip {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .8rem; padding: .28rem .65rem; border-radius: 2px;
+      background: var(--gris); color: var(--navy); border: 1px solid var(--bordure);
+    }
+    .price-negotiable {
+      display: flex; align-items: center; gap: .55rem;
+      padding: .65rem .85rem; border-radius: 2px;
+      background: rgba(11, 37, 69, .05); border: 1px solid rgba(176, 132, 48, .45);
+      color: var(--navy); font-size: .9rem;
+    }
+    .price-negotiable i { color: var(--gold); flex: none; }
+
+    /* Style distinctif pour les cartes Premium */
+    .maison-card-premium {
+      background: linear-gradient(160deg, #0b2545 0%, #163a66 100%);
+      border: 2px solid var(--gold-light);
+      border-top: 5px solid var(--gold-light);
+      color: #e6ecf5;
+      box-shadow: 0 10px 28px rgba(11, 37, 69, .28);
+    }
+    .maison-card-premium:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(176, 132, 48, .32); }
+    .maison-card-premium .card-title { color: #f0d08a; }
+    .maison-card-premium .card-text { color: #d7dde6; }
+    .maison-card-premium .badge-type { background: var(--gold-light); color: var(--navy); font-weight: 700; }
+    .maison-card-premium .offer-location { color: #d7dde6; }
+    .maison-card-premium .offer-location i { color: var(--gold-light); }
+    .maison-card-premium .offer-chip {
+      background: rgba(255, 255, 255, .08); color: #f0d08a;
+      border: 1px solid rgba(212, 168, 79, .4);
+    }
+    .maison-card-premium .price-negotiable {
+      background: rgba(212, 168, 79, .14); border: 1px solid rgba(212, 168, 79, .6);
+      color: #f7dfa7;
+    }
+    .maison-card-premium .price-negotiable i { color: var(--gold-light); }
+
+    /* Bandeau d'information tarif négociable */
+    .note-tarif {
+      background: #fff; border: 1px solid var(--bordure); border-left: 4px solid var(--gold);
+      border-radius: 3px; padding: .95rem 1.2rem; font-size: .95rem;
+    }
+    .note-tarif i { color: var(--gold); }
+    .note-tarif-premium {
+      background: #0b2545; border: 1px solid var(--gold-light); border-left: 5px solid var(--gold-light);
+      color: #e6ecf5;
+    }
+    .note-tarif-premium i { color: var(--gold-light); }
+
+    /* Navigation vers les autres catégories */
+    .other-cat-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.15rem 1.35rem; border: 1px solid var(--bordure); border-top: 3px solid var(--gold);
+      border-radius: 3px; background: #fff; color: var(--navy); text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .other-cat-link:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(11, 37, 69, .1); color: var(--navy); }
+    .other-cat-link-premium {
+      background: linear-gradient(135deg, #0b2545 0%, #163a66 100%);
+      border-color: var(--gold-light); border-top: 4px solid var(--gold-light); color: #f0d08a;
+    }
+    .other-cat-link-premium:hover { color: #f7dfa7; box-shadow: 0 8px 22px rgba(176, 132, 48, .28); }
+    .other-cat-link-premium small { color: #d7dde6; }
+
+    /* Footer */
+    .site-footer { background: var(--navy); color: #c3cddb; border-top: 4px solid var(--gold); }
+    .site-footer h3 { color: #fff; font-size: 1.15rem; }
+    .site-footer .logo { background: #fff; color: var(--navy); }
+    .site-footer a { color: #c3cddb; text-decoration: none; }
+    .site-footer a:hover, .site-footer a:focus { color: var(--gold); }
+    .footer-social a {
+      width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: rgba(255, 255, 255, .12); color: #fff; font-size: 1.1rem;
+    }
+    .footer-social a:hover { background: var(--gold); color: var(--navy); }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HEADER STICKY ================= -->
+  <header class="site-header sticky-top">
+    <div class="topbar d-none d-md-block">
+      <div class="container d-flex justify-content-between align-items-center">
+        <span>
+          <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i><a href="tel:+21672000000">+216 72 000 000</a>
+        </span>
+        <span class="topbar-social">
+          <a href="https://www.facebook.com/darlocation" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/darlocation" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </span>
+      </div>
+    </div>
+    <nav class="navbar navbar-light py-2">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-3 me-lg-4" href="index.html">
+          <!-- Logo : remplacez l'icône par <img src="logo.png" alt="Logo Dar Location"> -->
+          <span class="logo"><i class="bi bi-house-heart-fill" aria-hidden="true"></i></span>
+          <div>
+            <span class="agency-title">Dar Location</span>
+            <small class="agency-tagline d-none d-sm-block">Agence de location immobilière</small>
+          </div>
+        </a>
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+          <ul class="navbar-nav d-none d-lg-flex flex-row mb-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="studio.html">Studios</a></li>
+            <li class="nav-item"><a class="nav-link" href="normale.html">Normale</a></li>
+            <li class="nav-item"><a class="nav-link active" href="premium.html" aria-current="page">Premium</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+          <button class="btn-burger" type="button"
+                  data-bs-toggle="offcanvas" data-bs-target="#menuBurger"
+                  aria-controls="menuBurger" aria-label="Ouvrir le menu des pages">
+            <span class="burger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MENU BURGER (OFFCANVAS : 4 PAGES HTML) ================= -->
+  <div class="offcanvas offcanvas-end menu-burger-panel" tabindex="-1" id="menuBurger" aria-labelledby="menuBurgerLabel">
+    <div class="offcanvas-header" data-bs-theme="dark">
+      <div class="d-flex align-items-center gap-2">
+        <span class="logo logo-sm"><i class="bi bi-house-heart-fill" aria-hidden="true"></i></span>
+        <h2 class="offcanvas-title h5 mb-0 text-white" id="menuBurgerLabel">Dar Location</h2>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer le menu"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <p class="menu-burger-label mb-3">Pages du site</p>
+      <nav aria-label="Navigation vers les pages HTML">
+        <ul class="list-unstyled menu-burger-links mb-0">
+          <li>
+            <a href="index.html" class="menu-burger-link">
+              <span class="menu-link-icon"><i class="bi bi-house-door-fill" aria-hidden="true"></i></span>
+              <span class="menu-link-text">
+                <strong>Accueil</strong>
+                <small>Page principale</small>
+              </span>
+              <i class="bi bi-chevron-right ms-auto" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="studio.html" class="menu-burger-link">
+              <span class="menu-link-icon"><i class="bi bi-door-open" aria-hidden="true"></i></span>
+              <span class="menu-link-text">
+                <strong>Studios</strong>
+                <small>Studios meublés (S+0)</small>
+              </span>
+              <i class="bi bi-chevron-right ms-auto" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="normale.html" class="menu-burger-link">
+              <span class="menu-link-icon"><i class="bi bi-building" aria-hidden="true"></i></span>
+              <span class="menu-link-text">
+                <strong>Offres Normales</strong>
+                <small>Maisons et appartements</small>
+              </span>
+              <i class="bi bi-chevron-right ms-auto" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="premium.html" class="menu-burger-link menu-burger-link-premium active" aria-current="page">
+              <span class="menu-link-icon"><i class="bi bi-star-fill" aria-hidden="true"></i></span>
+              <span class="menu-link-text">
+                <strong>Offres Premium</strong>
+                <small>Villas et maisons d'hôtes</small>
+              </span>
+              <i class="bi bi-chevron-right ms-auto" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ================= EN-TÊTE CATÉGORIE : PREMIUM ================= -->
+    <section class="category-hero category-hero-premium">
+      <div class="container">
+        <a href="index.html#maisons" class="category-back mb-3">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>Retour aux catégories
+        </a>
+        <div class="mt-1 mb-2">
+          <span class="hero-badge"><i class="bi bi-star-fill" aria-hidden="true"></i>Collection Premium</span>
+        </div>
+        <h1>Villas et maisons d'hôtes</h1>
+        <p class="lead hero-lead mb-0 col-lg-8">Notre sélection de biens de standing : villas avec jardin ou espace piscine et maisons d'hôtes au caractère soigné. Aucun prix de nuitée n'est affiché : chaque tarif est négociable sur demande.</p>
+      </div>
+    </section>
+
+    <!-- ================= LISTE DES OFFRES PREMIUM ================= -->
+    <section id="offres" class="py-5 bg-champagne">
+      <div class="container">
+        <div class="note-tarif note-tarif-premium d-flex align-items-start gap-2 mb-4">
+          <i class="bi bi-star-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+          <div><strong>Tarifs négociables :</strong> nos villas et maisons d'hôtes ne comportent pas de prix de nuitée affiché. Appelez-nous pour établir une proposition personnalisée selon votre durée et vos dates.</div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrer les offres premium">
+            <button type="button" class="btn btn-outline-premium active" data-filter="all" aria-pressed="true">Tout</button>
+            <button type="button" class="btn btn-outline-premium" data-filter="villa" aria-pressed="false">Villas</button>
+            <button type="button" class="btn btn-outline-premium" data-filter="hote" aria-pressed="false">Maisons d'hôtes</button>
+          </div>
+          <span class="text-muted small" id="offerCount">6 offres affichées</span>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <!-- Exemple d'offre : remplacez la photo (src), le titre et la description par votre bien réel -->
+          <div class="col offer-item" data-subtype="villa">
+            <article class="card maison-card h-100 maison-card-premium">
+              <div class="position-relative">
+                <img src="https://picsum.photos/seed/dar-prem-v1/800/520" class="card-img-top" alt="Villa de standing avec jardin arboré et terrasse" loading="lazy">
+                <span class="badge badge-type"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Premium · Villa</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5 mb-1">Villa avec jardin arboré</h2>
+                <p class="offer-location mb-3"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Rafraf – El Hmeri</span></p>
+                <p class="card-text mb-3">Villa spacieuse de standing offrant de grands volumes de réception, plusieurs chambres confortables, un jardin clôturé bien entretenu et une terrasse ombragée pour des séjours en toute intimité.</p>
+                <div class="offer-features mb-3">
+                  <span class="offer-chip"><i class="bi bi-tree" aria-hidden="true"></i>Jardin privatif</span>
+                  <span class="offer-chip"><i class="bi bi-car-front" aria-hidden="true"></i>Garage / parking</span>
+                  <span class="offer-chip"><i class="bi bi-people-fill" aria-hidden="true"></i>Grand groupe</span>
+                </div>
+                <div class="price-negotiable mb-3">
+                  <i class="bi bi-tag-fill" aria-hidden="true"></i>
+                  <span><strong>Prix négociable</strong> — selon la durée et la période</span>
+                </div>
+                <a href="page_premium.html" class="btn btn-gold mt-auto align-self-start">Voir plus</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Exemple d'offre : remplacez la photo (src), le titre et la description par votre bien réel -->
+          <div class="col offer-item" data-subtype="hote">
+            <article class="card maison-card h-100 maison-card-premium">
+              <div class="position-relative">
+                <img src="https://picsum.photos/seed/dar-prem-h1/800/520" class="card-img-top" alt="Maison d'hôtes de charme avec patio lumineux" loading="lazy">
+                <span class="badge badge-type"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Premium · Maison d'hôtes</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5 mb-1">Maison d'hôtes au charme traditionnel</h2>
+                <p class="offer-location mb-3"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Rafraf – El Hmeri</span></p>
+                <p class="card-text mb-3">Maison d'hôtes restaurée avec soin mêlant architecture locale, patio central lumineux et chambres décorées avec goût. Une adresse chaleureuse pour un séjour reposant à quelques minutes de la côte.</p>
+                <div class="offer-features mb-3">
+                  <span class="offer-chip"><i class="bi bi-star-fill" aria-hidden="true"></i>Cadre soigné</span>
+                  <span class="offer-chip"><i class="bi bi-wifi" aria-hidden="true"></i>Wi-Fi</span>
+                  <span class="offer-chip"><i class="bi bi-check2-circle" aria-hidden="true"></i>Patio central</span>
+                </div>
+                <div class="price-negotiable mb-3">
+                  <i class="bi bi-tag-fill" aria-hidden="true"></i>
+                  <span><strong>Prix négociable</strong> — selon la durée et la période</span>
+                </div>
+                <a href="page_premium.html" class="btn btn-gold mt-auto align-self-start">Voir plus</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Exemple d'offre : remplacez la photo (src), le titre et la description par votre bien réel -->
+          <div class="col offer-item" data-subtype="villa">
+            <article class="card maison-card h-100 maison-card-premium">
+              <div class="position-relative">
+                <img src="https://picsum.photos/seed/dar-prem-v2/800/520" class="card-img-top" alt="Villa moderne avec piscine et espace détente" loading="lazy">
+                <span class="badge badge-type"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Premium · Villa</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5 mb-1">Villa contemporaine avec piscine</h2>
+                <p class="offer-location mb-3"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Rafraf</span></p>
+                <p class="card-text mb-3">Villa moderne aux finitions soignées disposant d'un espace piscine privatif, d'une cuisine ouverte entièrement équipée, de suites lumineuses et d'un grand salon ouvrant sur l'extérieur.</p>
+                <div class="offer-features mb-3">
+                  <span class="offer-chip"><i class="bi bi-droplet" aria-hidden="true"></i>Piscine</span>
+                  <span class="offer-chip"><i class="bi bi-car-front" aria-hidden="true"></i>Parking privé</span>
+                  <span class="offer-chip"><i class="bi bi-wifi" aria-hidden="true"></i>Wi-Fi</span>
+                </div>
+                <div class="price-negotiable mb-3">
+                  <i class="bi bi-tag-fill" aria-hidden="true"></i>
+                  <span><strong>Prix négociable</strong> — selon la durée et la période</span>
+                </div>
+                <a href="page_premium.html" class="btn btn-gold mt-auto align-self-start">Voir plus</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Exemple d'offre : remplacez la photo (src), le titre et la description par votre bien réel -->
+          <div class="col offer-item" data-subtype="hote">
+            <article class="card maison-card h-100 maison-card-premium">
+              <div class="position-relative">
+                <img src="https://picsum.photos/seed/dar-prem-h2/800/520" class="card-img-top" alt="Maison d'hôtes paisible avec terrasse panoramique" loading="lazy">
+                <span class="badge badge-type"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Premium · Maison d'hôtes</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5 mb-1">Maison d'hôtes vue dégagée</h2>
+                <p class="offer-location mb-3"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Rafraf</span></p>
+                <p class="card-text mb-3">Propriété de caractère pensée pour les séjours de détente en famille ou entre amis. Bénéficie d'une terrasse panoramique, d'espaces communs accueillants et d'un environnement préservé.</p>
+                <div class="offer-features mb-3">
+                  <span class="offer-chip"><i class="bi bi-star-fill" aria-hidden="true"></i>Vue dégagée</span>
+                  <span class="offer-chip"><i class="bi bi-tree" aria-hidden="true"></i>Terrasse</span>
+                  <span class="offer-chip"><i class="bi bi-people-fill" aria-hidden="true"></i>Famille / groupe</span>
+                </div>
+                <div class="price-negotiable mb-3">
+                  <i class="bi bi-tag-fill" aria-hidden="true"></i>
+                  <span><strong>Prix négociable</strong> — selon la durée et la période</span>
+                </div>
+                <a href="page_premium.html" class="btn btn-gold mt-auto align-self-start">Voir plus</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Exemple d'offre : remplacez la photo (src), le titre et la description par votre bien réel -->
+          <div class="col offer-item" data-subtype="villa">
+            <article class="card maison-card h-100 maison-card-premium">
+              <div class="position-relative">
+                <img src="https://picsum.photos/seed/dar-prem-v3/800/520" class="card-img-top" alt="Grande villa familiale de standing avec espace extérieur aménagé" loading="lazy">
+                <span class="badge badge-type"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Premium · Villa</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5 mb-1">Villa familiale de standing</h2>
+                <p class="offer-location mb-3"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Bizerte</span></p>
+                <p class="card-text mb-3">Belle villa résidentielle offrant confort et discrétion : grand séjour lumineux, suite parentale, chambres spacieuses, cuisine moderne et jardin aménagé propice aux réunions familiales.</p>
+                <div class="offer-features mb-3">
+                  <span class="offer-chip"><i class="bi bi-tree" aria-hidden="true"></i>Grand jardin</span>
+                  <span class="offer-chip"><i class="bi bi-check2-circle" aria-hidden="true"></i>Suite parentale</span>
+                  <span class="offer-chip"><i class="bi bi-car-front" aria-hidden="true"></i>Stationnement</span>
+                </div>
+                <div class="price-negotiable mb-3">
+                  <i class="bi bi-tag-fill" aria-hidden="true"></i>
+                  <span><strong>Prix négociable</strong> — selon la durée et la période</span>
+                </div>
+                <a href="page_premium.html" class="btn btn-gold mt-auto align-self-start">Voir plus</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Exemple d'offre : remplacez la photo (src), le titre et la description par votre bien réel -->
+          <div class="col offer-item" data-subtype="hote">
+            <article class="card maison-card h-100 maison-card-premium">
+              <div class="position-relative">
+                <img src="https://picsum.photos/seed/dar-prem-h3/800/520" class="card-img-top" alt="Maison d'hôtes élégante avec cour intérieure aménagée" loading="lazy">
+                <span class="badge badge-type"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Premium · Maison d'hôtes</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5 mb-1">Maison d'hôtes avec patio et terrasse</h2>
+                <p class="offer-location mb-3"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Bizerte</span></p>
+                <p class="card-text mb-3">Adresse élégante associant authenticité et prestations soignées. Suites confortables, patio calme, espace salon convivial et terrasse aménagée pour profiter des soirées d'été.</p>
+                <div class="offer-features mb-3">
+                  <span class="offer-chip"><i class="bi bi-star-fill" aria-hidden="true"></i>Prestations soignées</span>
+                  <span class="offer-chip"><i class="bi bi-check2-circle" aria-hidden="true"></i>Suites</span>
+                  <span class="offer-chip"><i class="bi bi-wifi" aria-hidden="true"></i>Wi-Fi</span>
+                </div>
+                <div class="price-negotiable mb-3">
+                  <i class="bi bi-tag-fill" aria-hidden="true"></i>
+                  <span><strong>Prix négociable</strong> — selon la durée et la période</span>
+                </div>
+                <a href="page_premium.html" class="btn btn-gold mt-auto align-self-start">Voir plus</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AUTRES CATÉGORIES ================= -->
+    <section class="py-5 border-top">
+      <div class="container">
+        <h2 class="section-title text-center mb-4">Explorer nos autres catégories</h2>
+        <div class="row g-3 justify-content-center">
+          <div class="col-md-5 col-lg-4">
+            <a href="studio.html" class="other-cat-link">
+              <div>
+                <strong class="d-block">Studios</strong>
+                <small class="text-muted">Studios meublés (S+0)</small>
+              </div>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="col-md-5 col-lg-4">
+            <a href="normale.html" class="other-cat-link">
+              <div>
+                <strong class="d-block">Offres Normales</strong>
+                <small class="text-muted">Maisons et appartements</small>
+              </div>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT (SANS E-MAIL NI HORAIRES) ================= -->
+    <section id="contact" class="py-5 bg-chaux">
+      <div class="container">
+        <h2 class="section-title text-center mb-2">Intéressé par une offre ? Contactez-nous</h2>
+        <p class="text-center text-muted mb-4">Tous nos prix sont négociables directement avec notre équipe par téléphone ou sur nos réseaux.</p>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <h3 class="h5 mb-3"><i class="bi bi-telephone-fill text-primary me-2" aria-hidden="true"></i>Par téléphone</h3>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><a class="tel-link" href="tel:+21672000000">+216 72 000 000</a> <small class="text-muted">(bureau)</small></li>
+              <li class="mb-2"><a class="tel-link" href="tel:+21620000000">+216 20 000 000</a> <small class="text-muted">(location longue durée)</small></li>
+              <li class="mb-2"><a class="tel-link" href="tel:+21650000000">+216 50 000 000</a> <small class="text-muted">(location saisonnière)</small></li>
+            </ul>
+          </div>
+          <div class="col-md-6 col-lg-5">
+            <h3 class="h5 mb-3"><i class="bi bi-chat-dots-fill text-primary me-2" aria-hidden="true"></i>Sur les réseaux sociaux</h3>
+            <div class="d-grid gap-2">
+              <!-- Remplacez les liens par les vrais comptes de l'agence -->
+              <a class="btn btn-facebook btn-lg" href="https://www.facebook.com/darlocation" target="_blank" rel="noopener">
+                <i class="bi bi-facebook me-2" aria-hidden="true"></i>Notre page Facebook
+              </a>
+              <a class="btn btn-instagram btn-lg" href="https://www.instagram.com/darlocation" target="_blank" rel="noopener">
+                <i class="bi bi-instagram me-2" aria-hidden="true"></i>Notre compte Instagram
+              </a>
+              <a class="btn btn-whatsapp btn-lg js-whatsapp"
+                  href="https://wa.me/21620000000?text=Bonjour%20Dar%20Location%2C%20je%20souhaite%20faire%20une%20demande%20de%20location."
+                  target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Demander sur WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="logo" style="width:48px;height:48px;font-size:1.5rem"><i class="bi bi-house-heart-fill" aria-hidden="true"></i></span>
+            <span class="h4 text-white mb-0" style="font-family:'Playfair Display',Georgia,serif">Dar Location</span>
+          </div>
+          <p class="small">Agence de location de studios, maisons, appartements, villas et maisons d'hôtes.</p>
+          <div class="footer-social d-flex gap-2">
+            <a href="https://www.facebook.com/darlocation" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/darlocation" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="mb-3">Navigation</h3>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a href="index.html#accueil">Accueil</a></li>
+            <li class="mb-2"><a href="index.html#agence">L'agence</a></li>
+            <li class="mb-2"><a href="index.html#maisons">Nos maisons</a></li>
+            <li class="mb-2"><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="mb-3">Catégories</h3>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a href="studio.html">Studios</a></li>
+            <li class="mb-2"><a href="normale.html">Normale</a></li>
+            <li class="mb-2"><a href="premium.html">Premium</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h3 class="mb-3">Nous joindre</h3>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i>12, avenue Habib Bourguiba, Bizerte, Tunisie</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i><a href="tel:+21672000000">+216 72 000 000</a></li>
+            <li class="mb-2"><i class="bi bi-phone-fill me-2"></i><a href="tel:+21620000000">+216 20 000 000</a> / <a href="tel:+21650000000">+216 50 000 000</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="border-secondary mt-4">
+      <p class="text-center small mb-0">&copy; <span id="annee">2026</span> Dar Location. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("annee").textContent = new Date().getFullYear();
+    // Met à jour automatiquement tous les liens .js-whatsapp avec le titre de la page
+    const titrePage = document.querySelector("h1")?.textContent.trim() || "une offre";
+    const numeroWhatsApp = "21620000000"; // Remplacez par votre vrai numéro sans "+"
+    const messageWhatsApp =
+      `Bonjour Dar Location, je souhaite faire une demande de location pour : ${titrePage}. Pouvez-vous me donner le tarif et les disponibilités ?`;
+
+    document.querySelectorAll(".js-whatsapp").forEach((lien) => {
+      lien.href = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(messageWhatsApp)}`;
+    });
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    const offerItems = document.querySelectorAll(".offer-item");
+    const offerCount = document.getElementById("offerCount");
+
+    function updateFilter(selected) {
+      let visible = 0;
+      offerItems.forEach((item) => {
+        const match = selected === "all" || item.dataset.subtype === selected;
+        item.classList.toggle("d-none", !match);
+        if (match) visible += 1;
+      });
+      if (offerCount) {
+        offerCount.textContent = visible + (visible > 1 ? " offres affichées" : " offre affichée");
+      }
+      filterButtons.forEach((btn) => {
+        const isActive = btn.dataset.filter === selected;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => updateFilter(btn.dataset.filter));
+    });
+  </script>
+  <a class="whatsapp-float js-whatsapp"
+    href="https://wa.me/21620000000?text=Bonjour%20Dar%20Location%2C%20je%20souhaite%20faire%20une%20demande%20de%20location."
+    target="_blank" rel="noopener"
+    aria-label="Contacter Dar Location sur WhatsApp">
+    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  </a>
+</body>
+</html>
